@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>edis.com</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<audio id="bg-music" preload="auto">
+  <source src="media/background.mp3" type="audio/mpeg">
+</audio>
+<body>
+
+  <!-- ЭКРАН ВХОДА — В СТИЛЕ TELEGRAM -->
+  <div id="login-screen" class="login-overlay">
+    <div class="login-box">
+      <div class="avatar-container">
+        <img src="media/avatar.jpg" alt="Аватар" class="login-avatar">
+      </div>
+      <h2>Пользователь:</h2>
+      <input type="text" id="username" placeholder="Логин" autocomplete="off" autofocus>
+      <input type="password" id="password" placeholder="Пароль">
+      <button onclick="checkLogin()">Войти</button>
+      <p id="error" class="error"></p>
+    </div>
+  </div>
+
+  <!-- ОСНОВНОЙ САЙТ -->
+  <div id="main-content" class="hidden">
+    <div class="container">
+<h1 class="instagram-title">Happy Birthday💖</h1>
+<div class="subtitle">Небольшой видеоролик от коллектива</div>
+        
+      <div class="greeting-video">
+  <div class="video-gradient-frame">
+    <video id="main-video" controls playsinline>
+      <source src="media/greeting.mp4" type="video/mp4">
+      Ваш браузер не поддерживает видео.
+    </video>
+  </div>
+</div>
+
+      <div class="message">
+        <p><span class="instagram-gradient-text">Желаем, чтобы жизнь играла всеми цветами радуги, как упаковка Skittles. Желаем, чтобы твои мечты сбывались быстрее, чем разряжается новый телефон, а радости было больше, чем мемов в интернете. Пусть жизнь будет как идеальный кофе - с пенкой из удачи, с горчинкой опыта и сладостью побед! 💖💖💖</span></p>
+      </div>
+
+      <h2>Photos</h2>
+<div class="photo-carousel" id="photo-carousel">
+  <div class="carousel-swipe-area" id="swipe-area">
+    <div class="carousel-slide" id="carousel-slide"></div>
+  </div>
+  <div class="carousel-counter" id="counter">1 / 5</div>
+</div>
+
+  <script src="script.js"></script>
+<footer class="site-footer">
+  <p><span class="instagram-gradient-text footer-text">© Robisade 2025. All data is protected by copyright!</span> </p>
+</footer>
+</body>
+</html>

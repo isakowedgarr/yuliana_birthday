@@ -1,0 +1,406 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* === ТЁМНЫЙ ФОН В СТИЛЕ TELEGRAM + АНИМИРОВАННЫЕ ОБЛАКА === */
+body {
+  background-color: #1e1e1e; /* Тёмный фон Telegram */
+  color: #f0f0f0; /* Светлый текст по умолчанию */
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Розовое облако */
+body::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 0, 122, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  animation: floatCloud 35s infinite ease-in-out;
+}
+
+/* Голубое облако */
+body::after {
+  content: '';
+  position: absolute;
+  bottom: 25%;
+  right: 15%;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.07) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+  animation: floatCloud 40s infinite ease-in-out reverse;
+}
+
+@keyframes floatCloud {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(15px, -15px); }
+  50% { transform: translate(-15px, 10px); }
+  75% { transform: translate(10px, 15px); }
+}
+
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(30, 30, 30, 0.95); /* чуточку темнее + полупрозрачность */
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.login-box {
+  background: #2d2d2d;
+  padding: 32px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.avatar-container {
+  margin-bottom: 24px;
+}
+
+.login-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #0088cc;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.login-box h2 {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 10px;
+  background: #3a3a3a;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+
+.login-box input::placeholder {
+  color: #aaa;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 20px;
+  background: #0088cc;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-box button:hover {
+  background: #00aaff;
+}
+
+.error {
+  color: #ff5252;
+  margin-top: 12px;
+  font-size: 14px;
+  min-height: 18px;
+}
+
+.hidden {
+  display: none;
+}
+
+#main-content {
+  animation: fadeIn 0.7s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+  max-width: 760px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  margin: 20px 0 30px;
+  background: linear-gradient(135deg, #e91e63, #2196f3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  line-height: 1.3;
+}
+
+.greeting-video {
+  margin: 30px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.video-gradient-frame {
+  position: relative;
+  display: inline-block;
+  padding: 4px; /* Толщина рамки */
+  border-radius: 20px;
+  background: linear-gradient(90deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.video-gradient-frame video {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+  border-radius: 16px; /* Чуть меньше, чем у рамки, чтобы был зазор */
+  outline: none;
+}
+
+.message {
+  background: #2a2a2a; /* Ярко-серый, но не чёрный */
+  padding: 28px;
+  border-radius: 20px;
+  margin: 30px 0;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  font-size: 18px;
+  line-height: 1.6;
+  border: 1px solid #3c3c3c;
+  color: #f0f0f0; /* Светлый текст (на случай, если градиент отключён) */
+}
+
+.message p {
+  color: #e0e0e0;
+}
+
+h2 {
+  font-size: 22px;
+  margin: 30px 0 16px;
+  color: #e91e63;
+  text-align: center;
+}
+
+.photo-album {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.photo-album img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.35s ease;
+  cursor: pointer;
+}
+
+.photo-album img:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(128, 216, 255, 0.45);
+}
+
+@media (max-width: 600px) {
+  .login-box {
+    padding: 24px;
+    border-radius: 18px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  .photo-album {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+/* === Надпись "Юлиана" с Instagram-градиентом === */
+.instagram-title {
+  font-family: 'Grand Hotel', cursive;
+  font-size: 56px;
+  text-align: center;
+  margin: 20px 0 10px;
+  /* Градиент как в Instagram */
+  background: linear-gradient(45deg, #405de6, #5851db, #833ab4, #c13584, #e1306c, #fd1d1d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  text-shadow: none; /* убираем тень, чтобы градиент сиял */
+}
+
+/* Анимация перелива градиента */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Подзаголовок оставим как есть */
+.subtitle {
+  text-align: center;
+  font-size: 20px;
+  color: #d0d0d0;
+  margin-bottom: 30px;
+  font-weight: 400;
+  font-family: 'Inter', sans-serif;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 20px;
+  color: #d0d0d0;
+  margin-bottom: 30px;
+  font-weight: 400;
+  font-family: 'Inter', sans-serif;
+}
+@media (max-width: 600px) {
+  .instagram-title {
+    font-size: 42px;
+  }
+  .subtitle {
+    font-size: 18px;
+  }
+}
+/* === КАРУСЕЛЬ ФОТО С АНИМАЦИЕЙ === */
+.photo-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  height: 500px;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px; /* небольшой отступ по бокам на маленьких экранах */
+}
+.carousel-slide {
+  width: 90%;
+  height: 90%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto; /* ← это центрирует блок по горизонтали */
+  text-align: center; /* ← для старых браузеров */
+}
+
+.carousel-slide img {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  width: auto;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+  opacity: 1;
+  /* УБРАЛИ object-fit и фиксированные размеры */
+}
+
+.carousel-counter {
+  position: absolute;
+  bottom: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Анимация при листании */
+.slide-exit {
+  transform: translateX(-100%) scale(0.8) !important;
+  opacity: 0 !important;
+}
+
+.slide-enter {
+  transform: translateX(100%) scale(0.8) !important;
+  opacity: 0 !important;
+}
+/* === ЗОНА ДЛЯ СВАЙПА (на телефоне) === */
+.carousel-swipe-area {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  touch-action: pan-y; /* разрешает прокрутку вверх/вниз, но блокирует горизонтальную */
+  cursor: grab;
+}
+
+.carousel-swipe-area:active {
+  cursor: grabbing;
+}
+/* === ГРАДИЕНТНЫЙ ТЕКСТ В СТИЛЕ INSTAGRAM === */
+.instagram-gradient-text {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #8a2be2, #5e548e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease infinite;
+  font-weight: 500;
+  line-height: 1.5;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+/* === КОПИРАЙТ В НИЗУ === */
+.site-footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  color: #777;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+
+.site-footer:hover {
+  opacity: 1;
+}
+.footer-text {
+  font-size: 14px;
+  background-size: 300% 300%;
+  animation: gradientShift 5s ease infinite;
+}
+.photo-carousel {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  position: relative !important;
+}
